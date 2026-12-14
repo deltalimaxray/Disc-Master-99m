@@ -202,42 +202,56 @@
     // Table Grid (Element Table Styling)
     var tableWrap = new Element('div', { 'class': 'el-table-wrap' });
     var table = new Element('table', { 'class': 'el-table' });
-    var thead = new Element('thead').adopt(
+        var thead = new Element('thead').adopt(
       new Element('tr').adopt(
         new Element('th', { text: 'No.', styles: { width: '48px' } }),
-        new Element('th', { text: 'Artist', styles: { width: '135px' } }),
-        new Element('th', { text: 'ft.', styles: { width: '165px' } }),
-        new Element('th', { text: 'Song Name' }),
-        new Element('th', { text: 'Mins.', styles: { width: '65px' } }),
+        new Element('th', { text: 'Artist', styles: { width: '130px' } }),
+        new Element('th', { text: 'ft.', styles: { width: '155px' } }),
+        new Element('th', { text: 'Song' }),
+        new Element('th', { text: 'Mins', styles: { width: '65px' } }),
         new Element('th', { text: 'BPM', styles: { width: '60px' } }),
-        new Element('th', { text: 'Direction', styles: { width: '110px' } })
+        new Element('th', { text: 'Direction', styles: { width: '95px' } })
       )
     );
 
+    var fields = ['no', 'artist', 'feat', 'song', 'mins', 'bpm', 'dir'];
     var tbody = new Element('tbody');
+
     tracks.each(function(t, idx) {
       var tr = new Element('tr', {
-        'class': idx === ringHead ? 'active-ring-row' : '',
-        styles: { cursor: 'pointer' },
-        events: {
-          click: function() {
-            ringHead = idx;
-            bounceBird();
-            renderDeck();
-          }
-        }
+        'class': idx === ringHead ? 'active-ring-row' : ''
       });
-      tr.adopt(
-        new Element('td', { text: t.No. }),
-        new Element('td', { text: t.Artist }),
-        new Element('td', { text: t.ft. }),
-        new Element('td', { text: t.Song }),
-        new Element('td', { text: t.Mins. }),
-        new Element('td', { text: t.BPM }),
-        new Element('td', { text: t.Direction })
-);
-tbody.adopt(tr);
-});
+
+      fields.each(function(key) {
+        var inp = new Element('input', {
+          type: 'text',
+          value: t[key] || '',
+          styles: {
+            width: '100%',
+            background: 'transparent',
+            border: 'none',
+            color: 'inherit',
+            fontFamily: 'inherit',
+            fontSize: '11px',
+            padding: '1px 2px'
+          },
+          events: {
+            focus: function() {
+              ringHead = idx;
+              tr.addClass('active-ring-row');
+            },
+            change: function() {
+              tracks[idx][key] = this.value;
+              bounceBird();
+              renderDeck();
+            }
+          }
+        });
+        tr.adopt(new Element('td').adopt(inp));
+      });
+
+      tbody.adopt(tr);
+    });
 table.adopt(thead, tbody);
 tableWrap.adopt(table);
 // CRC42 / Base42 Strip
