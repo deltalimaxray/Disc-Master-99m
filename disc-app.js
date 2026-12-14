@@ -1,5 +1,4 @@
-  <script type="text/javascript">
-  //<![CDATA[
+//<![CDATA[
 (function() {
   var BASE42 = "0123456789ABCDEFGHJKLMNPQRSTUVWXYZ@#$%&*+-";
   var MASK42 = (1n << 42n) - 1n;
@@ -191,4 +190,3 @@
   app.mount('#vue-deck-root');
 })();
 //]]>
-</script>
