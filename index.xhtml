@@ -102,8 +102,10 @@
       <path id="sound-wave" d="M 110 17 Q 115 21, 110 25 M 115 14 Q 122 21, 115 28" fill="none" stroke="#00E5FF" stroke-width="1.3" opacity="0.4" />
     </svg>
 
-    <!-- Clean empty mount target so XML parser never touches Vue directives -->
-    <div id="vue-deck-root"></div>
+<div id="vue-deck-root"></div>
   </section>
+
+  <!-- External JS avoids all XHTML CDATA parser issues -->
+  <script type="text/javascript" src="./disc-app.js"></script>
 </body>
 </html>
