@@ -1,7 +1,6 @@
   <script type="text/javascript">
   //<![CDATA[
 (function() {
-  'use traditional';
   var BASE42 = "0123456789ABCDEFGHJKLMNPQRSTUVWXYZ@#$%&*+-";
   var MASK42 = (1n << 42n) - 1n;
   var POLY42 = 0x35B2C9A471Dn;
