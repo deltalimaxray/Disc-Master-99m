@@ -52,9 +52,13 @@
     { no: '22', artist: 'Dr. Dre', feat: 'Snoop Dogg', song: 'Still D.R.E. (99m Exit Lock)', mins: '4:30', bpm: '93', dir: 'EXIT <>' }
   ];
 
+  var tracks = JSON.parse(JSON.stringify(PRESET_22));
+  var ringHead = 0;
+
   function bounceBird() {
     var bird = $('perched-bird');
     var wave = $('sound-wave');
+    if (!bird || !wave) return;
     bird.removeClass('bird-bounce');
     void bird.offsetWidth;
     bird.addClass('bird-bounce');
@@ -72,121 +76,183 @@
     setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
   }
 
-  var app = Vue.createApp({
-    template:
-      '<div>' +
-        '<div class="row align-items-center mb-2">' +
-          '<div class="col-md-7">' +
-            '<strong style="color: #00E5FF;">DISC_MASTER_99M // RING SLOT {{ String(ringHead + 1).padStart(2, "0") }}/22</strong>' +
-          '</div>' +
-          '<div class="col-md-5 text-md-end">' +
-            '<span :style="{ color: isOverCap ? \'#F03C02\' : \'#00E5FF\' }">' +
-              '[{{ totalMins }} / 99:00 | {{ totalSectors.toLocaleString() }} / 445,500 SECTORS]' +
-            '</span>' +
-          '</div>' +
-        '</div>' +
-        '<div class="row mb-2">' +
-          '<div class="col-12">' +
-            '<el-button size="small" @click="stepRing">Step Ring (+1)</el-button> ' +
-            '<el-button size="small" @click="resetPreset">Reset 22-Track Master</el-button> ' +
-            '<el-button size="small" @click="exportJson">Export CP437 JSON</el-button> ' +
-            '<el-button size="small" @click="exportMircScript">Export mIRC (.mrc) Loader</el-button>' +
-          '</div>' +
-        '</div>' +
-        '<div class="row">' +
-          '<div class="col-12">' +
-            '<el-table :data="tracks" border size="small" max-height="420" :row-class-name="rowHighlight">' +
-              '<el-table-column prop="no" label="No." width="48"></el-table-column>' +
-              '<el-table-column prop="artist" label="Artist" width="135"></el-table-column>' +
-              '<el-table-column prop="feat" label="feat." width="155"></el-table-column>' +
-              '<el-table-column prop="song" label="Song Name"></el-table-column>' +
-              '<el-table-column prop="mins" label="Mins" width="65"></el-table-column>' +
-              '<el-table-column prop="bpm" label="BPM" width="60"></el-table-column>' +
-              '<el-table-column prop="dir" label="Direction" width="110"></el-table-column>' +
-            '</el-table>' +
-          '</div>' +
-        '</div>' +
-        '<div class="glyph-strip">' +
-          '<strong>CRC42 (HEX):</strong> {{ crc42Info.hex }} | ' +
-          '<strong>CRC42 (BASE42):</strong> {{ crc42Info.glyph }} | ' +
-          '<strong>ACTIVE SLOT:</strong> {{ tracks[ringHead] ? (tracks[ringHead].artist + " - " + tracks[ringHead].song) : "NONE" }}' +
-        '</div>' +
-      '</div>',
-    data: function() {
-      return {
-        ringHead: 0,
-        tracks: JSON.parse(JSON.stringify(PRESET_22))
-      };
-    },
-    computed: {
-      totalSeconds: function() {
-        var sum = 0;
-        this.tracks.forEach(function(t) {
-          var p = String(t.mins || '0:00').split(':');
-          sum += (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
-        });
-        return sum;
-      },
-      totalMins: function() {
-        var m = Math.floor(this.totalSeconds / 60);
-        var s = this.totalSeconds % 60;
-        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
-      },
-      totalSectors: function() { return this.totalSeconds * 75; },
-      isOverCap: function() { return this.totalSeconds > 5940; },
-      crc42Info: function() {
-        var raw = this.tracks.map(function(t) {
-          return [t.no, t.artist, t.feat, t.song, t.mins, t.bpm, t.dir].join('|');
-        }).join('\n');
-        return computeCrc42(raw);
-      }
-    },
-    methods: {
-      rowHighlight: function(scope) {
-        return scope.rowIndex === this.ringHead ? 'active-ring-row' : '';
-      },
-      stepRing: function() {
-        if (this.tracks.length > 0) {
-          this.ringHead = (this.ringHead + 1) % this.tracks.length;
-        }
-        bounceBird();
-      },
-      resetPreset: function() {
-        this.tracks = JSON.parse(JSON.stringify(PRESET_22));
-        this.ringHead = 0;
-        bounceBird();
-      },
-      exportJson: function() {
-        var out = {
-          disc: 'DISC_MASTER_99M',
-          crc42_hex: this.crc42Info.hex,
-          crc42_glyph: this.crc42Info.glyph,
-          sectors: this.totalSectors,
-          tracks: this.tracks
-        };
-        downloadBlob(JSON.stringify(out, null, 2), 'disc_master_' + this.crc42Info.glyph + '.json', 'application/json');
-      },
-      exportMircScript: function() {
-        var lines = [
-          '; Auto-generated mIRC Hash Table Loader [CRC42: ' + this.crc42Info.glyph + ']',
-          'alias load_disc_master {',
-          '  if ($hget(disc99)) hfree disc99',
-          '  hmake disc99 30',
-          '  hadd disc99 crc42 ' + this.crc42Info.glyph,
-          '  hadd disc99 sectors ' + this.totalSectors
-        ];
-        this.tracks.forEach(function(t) {
-          var lineStr = [t.no, t.artist, t.feat, t.song, t.mins, t.bpm, t.dir].join('|');
-          lines.push('  hadd disc99 track_' + t.no + ' ' + lineStr);
-        });
-        lines.push('  echo -a [DISC_MASTER_99M] Loaded 22 tracks (' + this.totalSectors + ' sectors) CRC42=' + this.crc42Info.glyph);
-        lines.push('}');
-        downloadBlob(lines.join('\r\n'), 'load_disc99.mrc', 'text/plain');
-      }
-    }
-  });
+  function calcStats() {
+    var totalSeconds = 0;
+    tracks.each(function(t) {
+      var p = String(t.mins || '0:00').split(':');
+      totalSeconds += (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
+    });
+    var m = Math.floor(totalSeconds / 60);
+    var s = totalSeconds % 60;
+    var raw = tracks.map(function(t) {
+      return [t.no, t.artist, t.feat, t.song, t.mins, t.bpm, t.dir].join('|');
+    }).join('\n');
 
-  app.use(ElementPlus);
-  app.mount('#vue-deck-root');
+    return {
+      totalSeconds: totalSeconds,
+      totalMins: String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0'),
+      totalSectors: totalSeconds * 75,
+      isOverCap: totalSeconds > 5940,
+      crc42: computeCrc42(raw)
+    };
+  }
+
+  function renderDeck() {
+    var root = $('vue-deck-root');
+    if (!root) return;
+    root.empty();
+
+    var stats = calcStats();
+
+    // Header Row
+    var headerRow = new Element('div', { 'class': 'row align-items-center mb-2' });
+    var colLeft = new Element('div', { 'class': 'col-md-7' }).adopt(
+      new Element('strong', {
+        styles: { color: '#00E5FF' },
+        text: 'DISC_MASTER_99M // RING SLOT ' + String(ringHead + 1).padStart(2, '0') + '/' + tracks.length
+      })
+    );
+    var colRight = new Element('div', { 'class': 'col-md-5 text-md-end' }).adopt(
+      new Element('span', {
+        styles: { color: stats.isOverCap ? '#F03C02' : '#00E5FF' },
+        text: '[' + stats.totalMins + ' / 99:00 | ' + stats.totalSectors.toLocaleString() + ' / 445,500 SECTORS]'
+      })
+    );
+    headerRow.adopt(colLeft, colRight);
+
+    // Button Toolbar (Element CSS Classes)
+    var btnRow = new Element('div', { 'class': 'row mb-2' });
+    var btnCol = new Element('div', { 'class': 'col-12' });
+
+    var btnStep = new Element('button', {
+      type: 'button',
+      'class': 'el-button el-button--small',
+      text: 'Step Ring (+1)',
+      events: {
+        click: function() {
+          if (tracks.length > 0) ringHead = (ringHead + 1) % tracks.length;
+          bounceBird();
+          renderDeck();
+        }
+      }
+    });
+
+    var btnReset = new Element('button', {
+      type: 'button',
+      'class': 'el-button el-button--small',
+      styles: { marginLeft: '6px' },
+      text: 'Reset 22-Track Master',
+      events: {
+        click: function() {
+          tracks = JSON.parse(JSON.stringify(PRESET_22));
+          ringHead = 0;
+          bounceBird();
+          renderDeck();
+        }
+      }
+    });
+
+    var btnJson = new Element('button', {
+      type: 'button',
+      'class': 'el-button el-button--small',
+      styles: { marginLeft: '6px' },
+      text: 'Export CP437 JSON',
+      events: {
+        click: function() {
+          var out = {
+            disc: 'DISC_MASTER_99M',
+            crc42_hex: stats.crc42.hex,
+            crc42_glyph: stats.crc42.glyph,
+            sectors: stats.totalSectors,
+            tracks: tracks
+          };
+          downloadBlob(JSON.stringify(out, null, 2), 'disc_master_' + stats.crc42.glyph + '.json', 'application/json');
+        }
+      }
+    });
+
+    var btnMirc = new Element('button', {
+      type: 'button',
+      'class': 'el-button el-button--small',
+      styles: { marginLeft: '6px' },
+      text: 'Export mIRC (.mrc) Loader',
+      events: {
+        click: function() {
+          var lines = [
+            '; Auto-generated mIRC Hash Table Loader [CRC42: ' + stats.crc42.glyph + ']',
+            'alias load_disc_master {',
+            '  if ($hget(disc99)) hfree disc99',
+            '  hmake disc99 30',
+            '  hadd disc99 crc42 ' + stats.crc42.glyph,
+            '  hadd disc99 sectors ' + stats.totalSectors
+          ];
+          tracks.each(function(t) {
+            var lineStr = [t.no, t.artist, t.feat, t.song, t.mins, t.bpm, t.dir].join('|');
+            lines.push('  hadd disc99 track_' + t.no + ' ' + lineStr);
+          });
+          lines.push('  echo -a [DISC_MASTER_99M] Loaded ' + tracks.length + ' tracks (' + stats.totalSectors + ' sectors) CRC42=' + stats.crc42.glyph);
+          lines.push('}');
+          downloadBlob(lines.join('\r\n'), 'load_disc99.mrc', 'text/plain');
+        }
+      }
+    });
+
+    btnCol.adopt(btnStep, btnReset, btnJson, btnMirc);
+    btnRow.adopt(btnCol);
+
+    // Table Grid (Element Table Styling)
+    var tableWrap = new Element('div', { 'class': 'el-table-wrap' });
+    var table = new Element('table', { 'class': 'el-table' });
+    var thead = new Element('thead').adopt(
+      new Element('tr').adopt(
+        new Element('th', { text: 'No.', styles: { width: '48px' } }),
+        new Element('th', { text: 'Artist', styles: { width: '135px' } }),
+        new Element('th', { text: 'feat.', styles: { width: '165px' } }),
+        new Element('th', { text: 'Song Name' }),
+        new Element('th', { text: 'Mins', styles: { width: '65px' } }),
+        new Element('th', { text: 'BPM', styles: { width: '60px' } }),
+        new Element('th', { text: 'Direction', styles: { width: '110px' } })
+      )
+    );
+
+    var tbody = new Element('tbody');
+    tracks.each(function(t, idx) {
+      var tr = new Element('tr', {
+        'class': idx === ringHead ? 'active-ring-row' : '',
+        styles: { cursor: 'pointer' },
+        events: {
+          click: function() {
+            ringHead = idx;
+            bounceBird();
+            renderDeck();
+          }
+        }
+      });
+      tr.adopt(
+        new Element('td', { text: t.no }),
+        new Element('td', { text: t.artist }),
+        new Element('td', { text: t.feat }),
+        new Element('td', { text: t.song }),
+        new Element('td', { text: t.mins }),
+        new Element('td', { text: t.bpm }),
+        new Element('td', { text: t.dir })
+);
+tbody.adopt(tr);
+});
+table.adopt(thead, tbody);
+tableWrap.adopt(table);
+// CRC42 / Base42 Strip
+var active = tracks[ringHead];
+var glyphStrip = new Element('div', { 'class': 'glyph-strip' }).adopt(
+new Element('strong', { text: 'CRC42 (HEX): ' }),
+document.createTextNode(stats.crc42.hex + ' | '),
+new Element('strong', { text: 'CRC42 (BASE42): ' }),
+document.createTextNode(stats.crc42.glyph + ' | '),
+new Element('strong', { text: 'ACTIVE SLOT: ' }),
+document.createTextNode(active ? (active.artist + ' - ' + active.song) : 'NONE')
+);
+root.adopt(headerRow, btnRow, tableWrap, glyphStrip);
+}
+window.addEvent('domready', renderDeck);
 })();
 //]]>
