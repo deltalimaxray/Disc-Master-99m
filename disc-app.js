@@ -210,7 +210,7 @@
         new Element('th', { text: 'Song Name' }),
         new Element('th', { text: 'Mins.', styles: { width: '65px' } }),
         new Element('th', { text: 'BPM', styles: { width: '60px' } }),
-        new Element('th', { text: 'Directionection', styles: { width: '110px' } })
+        new Element('th', { text: 'Direction', styles: { width: '110px' } })
       )
     );
 
