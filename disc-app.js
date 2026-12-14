@@ -204,11 +204,11 @@
     var table = new Element('table', { 'class': 'el-table' });
     var thead = new Element('thead').adopt(
       new Element('tr').adopt(
-        new Element('th', { text: 'No..', styles: { width: '48px' } }),
+        new Element('th', { text: 'No.', styles: { width: '48px' } }),
         new Element('th', { text: 'Artist', styles: { width: '135px' } }),
-        new Element('th', { text: 'ft..', styles: { width: '165px' } }),
+        new Element('th', { text: 'ft.', styles: { width: '165px' } }),
         new Element('th', { text: 'Song Name' }),
-        new Element('th', { text: 'mins.', styles: { width: '65px' } }),
+        new Element('th', { text: 'Mins.', styles: { width: '65px' } }),
         new Element('th', { text: 'BPM', styles: { width: '60px' } }),
         new Element('th', { text: 'Directionection', styles: { width: '110px' } })
       )
@@ -232,7 +232,7 @@
         new Element('td', { text: t.Artist }),
         new Element('td', { text: t.ft. }),
         new Element('td', { text: t.Song }),
-        new Element('td', { text: t.mins. }),
+        new Element('td', { text: t.Mins. }),
         new Element('td', { text: t.BPM }),
         new Element('td', { text: t.Direction })
 );
