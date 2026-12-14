@@ -26,29 +26,29 @@
     };
   }
 
-  var PRESET_22 = [
-    { No.: '01', Artist: 'Jadakiss', ft.: '', Song: 'Intro', mins.: '1:13', BPM: '86', Direction: '<—' },
-    { No.: '02', Artist: 'Dr. Dre', ft.: '', Song: "Keep Their Heads Ringin'", mins.: '4:30', BPM: '88', Direction: '<—' },
-    { No.: '03', Artist: 'Brian McKnight', ft.: '', Song: 'Used to Be My Girl', mins.: '4:30', BPM: '74', Direction: '<—' },
-    { No.: '04', Artist: 'DMX', ft.: '', Song: "Ruff Ryders' Anthem", mins.: '4:30', BPM: '91', Direction: '<—' },
-    { No.: '05', Artist: 'Eminem', ft.: 'Dr. Dre', Song: 'Guilty Conscience', mins.: '4:30', BPM: '93', Direction: '<—' },
-    { No.: '06', Artist: 'P. Diddy', ft.: 'No.torious B.I.G. & Busta Rhymes', Song: 'Victory', mins.: '4:30', BPM: '84', Direction: '<—' },
-    { No.: '07', Artist: 'Nelly', ft.: 'City Spud', Song: 'Ride wit Me', mins.: '4:30', BPM: '102', Direction: '<—' },
-    { No.: '08', Artist: 'Nelly', ft.: '', Song: 'Hot in Herre', mins.: '4:30', BPM: '107', Direction: '<—>' },
-    { No.: '09', Artist: 'Ja Rule', ft.: 'Ashanti', Song: 'Always on Time', mins.: '4:30', BPM: '97', Direction: '<—>' },
-    { No.: '10', Artist: 'P. Diddy', ft.: 'Ginuwine, Loon & Mario Winans', Song: 'I Need a Girl (Part Two)', mins.: '4:30', BPM: '98', Direction: '<—>' },
-    { No.: '11', Artist: 'Xzibit', ft.: 'Nate Dogg', Song: 'Multiply', mins.: '4:30', BPM: '92', Direction: '<—>' },
-    { No.: '12', Artist: 'Sean Paul', ft.: '', Song: 'Get Busy', mins.: '4:30', BPM: '100', Direction: '<—>' },
-    { No.: '13', Artist: 'DMX', ft.: '', Song: 'Where the Hood At?', mins.: '4:30', BPM: '95', Direction: '<—>' },
-    { No.: '14', Artist: 'Jadakiss', ft.: 'Anthony Hamilton', Song: 'Why?', mins.: '4:30', BPM: '85', Direction: '<—>' },
-    { No.: '15', Artist: 'Dr. Dre', ft.: 'Eminem & Skylar Grey', Song: 'I Need a Doctor', mins.: '4:30', BPM: '78', Direction: '—>' },
-    { No.: '16', Artist: 'Sean Paul', ft.: 'Dua Lipa', Song: 'No. Lie', mins.: '4:30', BPM: '102', Direction: '—>' },
-    { No.: '17', Artist: 'Eminem', ft.: 'Juice WRLD', Song: 'Godzilla', mins.: '4:30', BPM: '166', Direction: '—>' },
-    { No.: '18', Artist: 'DMX', ft.: 'Jay-Z & Nas', Song: 'Bath Salts', mins.: '4:30', BPM: '84', Direction: '—>' },
-    { No.: '19', Artist: 'Dr. Dre', ft.: 'Eminem', Song: 'Gospel', mins.: '4:30', BPM: '86', Direction: '—>' },
-    { No.: '20', Artist: 'Eminem', ft.: '', Song: 'Houdini', mins.: '4:30', BPM: '127', Direction: '—>' },
-    { No.: '21', Artist: 'Ja Rule', ft.: '', Song: 'New York', mins.: '4:30', BPM: '92', Direction: '—>' },
-    { No.: '22', Artist: 'Dr. Dre', ft.: 'SNo.op Dogg', Song: 'Still D.R.E.', mins.: '4:30', BPM: '93', Direction: '<‽>' }
+    var PRESET_22 = [
+    { no: "01", artist: "Jadakiss", feat: "", song: "Intro", mins: "1:13", bpm: "86", dir: "<—" },
+    { no: "02", artist: "Dr. Dre", feat: "", song: "Keep Their Heads Ringin'", mins: "5:01", bpm: "88", dir: "<—" },
+    { no: "03", artist: "Brian McKnight", feat: "", song: "Used to Be My Girl", mins: "4:17", bpm: "74", dir: "<—" },
+    { no: "04", artist: "DMX", feat: "", song: "Ruff Ryders' Anthem", mins: "3:34", bpm: "91", dir: "<—" },
+    { no: "05", artist: "Eminem", feat: "Dr. Dre", song: "Guilty Conscience", mins: "3:19", bpm: "93", dir: "<—" },
+    { no: "06", artist: "P. Diddy", feat: "Notorious B.I.G. & Busta Rhymes", song: "Victory", mins: "4:56", bpm: "84", dir: "<—" },
+    { no: "07", artist: "Nelly", feat: "City Spud", song: "Ride wit Me", mins: "4:51", bpm: "102", dir: "<—" },
+    { no: "08", artist: "Nelly", feat: "", song: "Hot in Herre", mins: "3:48", bpm: "107", dir: "<—>" },
+    { no: "09", artist: "Ja Rule", feat: "Ashanti", song: "Always on Time", mins: "4:05", bpm: "97", dir: "<—>" },
+    { no: "10", artist: "P. Diddy", feat: "Ginuwine, Loon & Mario Winans", song: "I Need a Girl (Part Two)", mins: "4:46", bpm: "98", dir: "<—>" },
+    { no: "11", artist: "Xzibit", feat: "Nate Dogg", song: "Multiply", mins: "4:08", bpm: "92", dir: "<—>" },
+    { no: "12", artist: "Sean Paul", feat: "", song: "Get Busy", mins: "3:32", bpm: "100", dir: "<—>" },
+    { no: "13", artist: "DMX", feat: "", song: "Where the Hood At?", mins: "4:46", bpm: "95", dir: "<—>" },
+    { no: "14", artist: "Jadakiss", feat: "Anthony Hamilton", song: "Why?", mins: "4:00", bpm: "85", dir: "<—>" },
+    { no: "15", artist: "Dr. Dre", feat: "Eminem & Skylar Grey", song: "I Need a Doctor", mins: "4:43", bpm: "78", dir: "—>" },
+    { no: "16", artist: "Sean Paul", feat: "Dua Lipa", song: "No Lie", mins: "3:41", bpm: "102", dir: "—>" },
+    { no: "17", artist: "Eminem", feat: "Juice WRLD", song: "Godzilla", mins: "3:30", bpm: "166", dir: "—>" },
+    { no: "18", artist: "DMX", feat: "Jay-Z & Nas", song: "Bath Salts", mins: "3:01", bpm: "84", dir: "—>" },
+    { no: "19", artist: "Dr. Dre", feat: "Eminem", song: "Gospel", mins: "3:30", bpm: "86", dir: "—>" },
+    { no: "20", artist: "Eminem", feat: "", song: "Houdini", mins: "3:47", bpm: "127", dir: "—>" },
+    { no: "21", artist: "Ja Rule", feat: "", song: "New York", mins: "4:18", bpm: "92", dir: "—>" },
+    { no: "22", artist: "Dr. Dre", feat: "Snoop Dogg", song: "Still D.R.E.", mins: "4:30", bpm: "93", dir: "<‽>" }
   ];
 
   var tracks = JSON.parse(JSON.stringify(PRESET_22));
