@@ -1,4 +1,3 @@
-//<![CDATA[
 (function() {
   var BASE42 = "0123456789ABCDEFGHJKLMNPQRSTUVWXYZ@#$%&*+-";
   var MASK42 = (1n << 42n) - 1n;
@@ -255,4 +254,3 @@ root.adopt(headerRow, btnRow, tableWrap, glyphStrip);
 }
 window.addEvent('domready', renderDeck);
 })();
-//]]>
