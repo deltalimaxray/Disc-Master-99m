@@ -27,28 +27,28 @@
   }
 
   var PRESET_22 = [
-    { no: '01', artist: 'Jadakiss', feat: 'Styles P', song: 'J-A-D-A', mins: '4:30', bpm: '86', dir: '<—' },
-    { no: '02', artist: 'Dr. Dre', feat: '', song: "Keep Their Heads Ringin'", mins: '4:30', bpm: '88', dir: '<—' },
-    { no: '03', artist: 'Brian McKnight', feat: '', song: 'Used to Be My Girl', mins: '4:30', bpm: '74', dir: '<—' },
-    { no: '04', artist: 'DMX', feat: '', song: "Ruff Ryders' Anthem", mins: '4:30', bpm: '91', dir: '<—' },
-    { no: '05', artist: 'Eminem', feat: 'Dr. Dre', song: 'Guilty Conscience', mins: '4:30', bpm: '93', dir: '<—' },
-    { no: '06', artist: 'P. Diddy', feat: 'Notorious B.I.G. & Busta Rhymes', song: 'Victory', mins: '4:30', bpm: '84', dir: '<—' },
-    { no: '07', artist: 'Nelly', feat: 'City Spud', song: 'Ride wit Me', mins: '4:30', bpm: '102', dir: '<—' },
-    { no: '08', artist: 'Nelly', feat: '', song: 'Hot in Herre', mins: '4:30', bpm: '107', dir: '<—>' },
-    { no: '09', artist: 'Ja Rule', feat: 'Ashanti', song: 'Always on Time', mins: '4:30', bpm: '97', dir: '<—>' },
-    { no: '10', artist: 'P. Diddy', feat: 'Ginuwine, Loon & Mario Winans', song: 'I Need a Girl (Part Two)', mins: '4:30', bpm: '98', dir: '<—>' },
-    { no: '11', artist: 'Xzibit', feat: 'Nate Dogg', song: 'Multiply', mins: '4:30', bpm: '92', dir: '<—>' },
-    { no: '12', artist: 'Sean Paul', feat: '', song: 'Get Busy', mins: '4:30', bpm: '100', dir: '<—>' },
-    { no: '13', artist: 'DMX', feat: '', song: 'Where the Hood At?', mins: '4:30', bpm: '95', dir: '<—>' },
-    { no: '14', artist: 'Jadakiss', feat: 'Anthony Hamilton', song: 'Why?', mins: '4:30', bpm: '85', dir: '<—>' },
-    { no: '15', artist: 'Dr. Dre', feat: 'Eminem & Skylar Grey', song: 'I Need a Doctor', mins: '4:30', bpm: '78', dir: '—>' },
-    { no: '16', artist: 'Sean Paul', feat: 'Dua Lipa', song: 'No Lie', mins: '4:30', bpm: '102', dir: '—>' },
-    { no: '17', artist: 'Eminem', feat: 'Juice WRLD', song: 'Godzilla', mins: '4:30', bpm: '166', dir: '—>' },
-    { no: '18', artist: 'DMX', feat: 'Jay-Z & Nas', song: 'Bath Salts', mins: '4:30', bpm: '84', dir: '—>' },
-    { no: '19', artist: 'Dr. Dre', feat: 'Eminem', song: 'Gospel', mins: '4:30', bpm: '86', dir: '—>' },
-    { no: '20', artist: 'Eminem', feat: '', song: 'Houdini', mins: '4:30', bpm: '127', dir: '—>' },
-    { no: '21', artist: 'Ja Rule', feat: '', song: 'New York', mins: '4:30', bpm: '92', dir: '—>' },
-    { no: '22', artist: 'Dr. Dre', feat: 'Snoop Dogg', song: 'Still D.R.E.', mins: '4:30', bpm: '93', dir: '<‽>' }
+    { No.: '01', Artist: 'Jadakiss', ft.: '', Song: 'Intro', mins.: '1:13', BPM: '86', Direction: '<—' },
+    { No.: '02', Artist: 'Dr. Dre', ft.: '', Song: "Keep Their Heads Ringin'", mins.: '4:30', BPM: '88', Direction: '<—' },
+    { No.: '03', Artist: 'Brian McKnight', ft.: '', Song: 'Used to Be My Girl', mins.: '4:30', BPM: '74', Direction: '<—' },
+    { No.: '04', Artist: 'DMX', ft.: '', Song: "Ruff Ryders' Anthem", mins.: '4:30', BPM: '91', Direction: '<—' },
+    { No.: '05', Artist: 'Eminem', ft.: 'Dr. Dre', Song: 'Guilty Conscience', mins.: '4:30', BPM: '93', Direction: '<—' },
+    { No.: '06', Artist: 'P. Diddy', ft.: 'No.torious B.I.G. & Busta Rhymes', Song: 'Victory', mins.: '4:30', BPM: '84', Direction: '<—' },
+    { No.: '07', Artist: 'Nelly', ft.: 'City Spud', Song: 'Ride wit Me', mins.: '4:30', BPM: '102', Direction: '<—' },
+    { No.: '08', Artist: 'Nelly', ft.: '', Song: 'Hot in Herre', mins.: '4:30', BPM: '107', Direction: '<—>' },
+    { No.: '09', Artist: 'Ja Rule', ft.: 'Ashanti', Song: 'Always on Time', mins.: '4:30', BPM: '97', Direction: '<—>' },
+    { No.: '10', Artist: 'P. Diddy', ft.: 'Ginuwine, Loon & Mario Winans', Song: 'I Need a Girl (Part Two)', mins.: '4:30', BPM: '98', Direction: '<—>' },
+    { No.: '11', Artist: 'Xzibit', ft.: 'Nate Dogg', Song: 'Multiply', mins.: '4:30', BPM: '92', Direction: '<—>' },
+    { No.: '12', Artist: 'Sean Paul', ft.: '', Song: 'Get Busy', mins.: '4:30', BPM: '100', Direction: '<—>' },
+    { No.: '13', Artist: 'DMX', ft.: '', Song: 'Where the Hood At?', mins.: '4:30', BPM: '95', Direction: '<—>' },
+    { No.: '14', Artist: 'Jadakiss', ft.: 'Anthony Hamilton', Song: 'Why?', mins.: '4:30', BPM: '85', Direction: '<—>' },
+    { No.: '15', Artist: 'Dr. Dre', ft.: 'Eminem & Skylar Grey', Song: 'I Need a Doctor', mins.: '4:30', BPM: '78', Direction: '—>' },
+    { No.: '16', Artist: 'Sean Paul', ft.: 'Dua Lipa', Song: 'No. Lie', mins.: '4:30', BPM: '102', Direction: '—>' },
+    { No.: '17', Artist: 'Eminem', ft.: 'Juice WRLD', Song: 'Godzilla', mins.: '4:30', BPM: '166', Direction: '—>' },
+    { No.: '18', Artist: 'DMX', ft.: 'Jay-Z & Nas', Song: 'Bath Salts', mins.: '4:30', BPM: '84', Direction: '—>' },
+    { No.: '19', Artist: 'Dr. Dre', ft.: 'Eminem', Song: 'Gospel', mins.: '4:30', BPM: '86', Direction: '—>' },
+    { No.: '20', Artist: 'Eminem', ft.: '', Song: 'Houdini', mins.: '4:30', BPM: '127', Direction: '—>' },
+    { No.: '21', Artist: 'Ja Rule', ft.: '', Song: 'New York', mins.: '4:30', BPM: '92', Direction: '—>' },
+    { No.: '22', Artist: 'Dr. Dre', ft.: 'SNo.op Dogg', Song: 'Still D.R.E.', mins.: '4:30', BPM: '93', Direction: '<‽>' }
   ];
 
   var tracks = JSON.parse(JSON.stringify(PRESET_22));
@@ -78,18 +78,18 @@
   function calcStats() {
     var totalSeconds = 0;
     tracks.each(function(t) {
-      var p = String(t.mins || '0:00').split(':');
+      var p = String(t.mins. || '0:00').split(':');
       totalSeconds += (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
     });
     var m = Math.floor(totalSeconds / 60);
     var s = totalSeconds % 60;
     var raw = tracks.map(function(t) {
-      return [t.no, t.artist, t.feat, t.song, t.mins, t.bpm, t.dir].join('|');
+      return [t.No., t.Artist, t.ft., t.Song, t.mins., t.BPM, t.Direction].join('|');
     }).join('\n');
 
     return {
       totalSeconds: totalSeconds,
-      totalMins: String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0'),
+      totalmins.: String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0'),
       totalSectors: totalSeconds * 75,
       isOverCap: totalSeconds > 5940,
       crc42: computeCrc42(raw)
@@ -114,7 +114,7 @@
     var colRight = new Element('div', { 'class': 'col-md-5 text-md-end' }).adopt(
       new Element('span', {
         styles: { color: stats.isOverCap ? '#F03C02' : '#00E5FF' },
-        text: '[' + stats.totalMins + ' / 99:00 | ' + stats.totalSectors.toLocaleString() + ' / 445,500 SECTORS]'
+        text: '[' + stats.totalmins. + ' / 99:00 | ' + stats.totalSectors.toLocaleString() + ' / 445,500 SECTORS]'
       })
     );
     headerRow.adopt(colLeft, colRight);
@@ -186,8 +186,8 @@
             '  hadd disc99 sectors ' + stats.totalSectors
           ];
           tracks.each(function(t) {
-            var lineStr = [t.no, t.artist, t.feat, t.song, t.mins, t.bpm, t.dir].join('|');
-            lines.push('  hadd disc99 track_' + t.no + ' ' + lineStr);
+            var lineStr = [t.No., t.Artist, t.ft., t.Song, t.mins., t.BPM, t.Direction].join('|');
+            lines.push('  hadd disc99 track_' + t.No. + ' ' + lineStr);
           });
           lines.push('  echo -a [DISC_MASTER_99M] Loaded ' + tracks.length + ' tracks (' + stats.totalSectors + ' sectors) CRC42=' + stats.crc42.glyph);
           lines.push('}');
@@ -204,13 +204,13 @@
     var table = new Element('table', { 'class': 'el-table' });
     var thead = new Element('thead').adopt(
       new Element('tr').adopt(
-        new Element('th', { text: 'No.', styles: { width: '48px' } }),
+        new Element('th', { text: 'No..', styles: { width: '48px' } }),
         new Element('th', { text: 'Artist', styles: { width: '135px' } }),
-        new Element('th', { text: 'feat.', styles: { width: '165px' } }),
+        new Element('th', { text: 'ft..', styles: { width: '165px' } }),
         new Element('th', { text: 'Song Name' }),
-        new Element('th', { text: 'Mins', styles: { width: '65px' } }),
+        new Element('th', { text: 'mins.', styles: { width: '65px' } }),
         new Element('th', { text: 'BPM', styles: { width: '60px' } }),
-        new Element('th', { text: 'Direction', styles: { width: '110px' } })
+        new Element('th', { text: 'Directionection', styles: { width: '110px' } })
       )
     );
 
@@ -228,13 +228,13 @@
         }
       });
       tr.adopt(
-        new Element('td', { text: t.no }),
-        new Element('td', { text: t.artist }),
-        new Element('td', { text: t.feat }),
-        new Element('td', { text: t.song }),
-        new Element('td', { text: t.mins }),
-        new Element('td', { text: t.bpm }),
-        new Element('td', { text: t.dir })
+        new Element('td', { text: t.No. }),
+        new Element('td', { text: t.Artist }),
+        new Element('td', { text: t.ft. }),
+        new Element('td', { text: t.Song }),
+        new Element('td', { text: t.mins. }),
+        new Element('td', { text: t.BPM }),
+        new Element('td', { text: t.Direction })
 );
 tbody.adopt(tr);
 });
@@ -244,11 +244,11 @@ tableWrap.adopt(table);
 var active = tracks[ringHead];
 var glyphStrip = new Element('div', { 'class': 'glyph-strip' }).adopt(
 new Element('strong', { text: 'CRC42 (HEX): ' }),
-document.createTextNode(stats.crc42.hex + ' | '),
+document.createTextNo.de(stats.crc42.hex + ' | '),
 new Element('strong', { text: 'CRC42 (BASE42): ' }),
-document.createTextNode(stats.crc42.glyph + ' | '),
+document.createTextNo.de(stats.crc42.glyph + ' | '),
 new Element('strong', { text: 'ACTIVE SLOT: ' }),
-document.createTextNode(active ? (active.artist + ' - ' + active.song) : 'NONE')
+document.createTextNo.de(active ? (active.Artist + ' - ' + active.Song) : 'No.NE')
 );
 root.adopt(headerRow, btnRow, tableWrap, glyphStrip);
 }
